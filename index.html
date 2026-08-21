@@ -1,0 +1,739 @@
+<!-- © 2026 Clause & Co. All rights reserved. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Citation Integrity Lab — Clause & Co.</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --navy: #14213D;
+    --cream: #EFEAD9;
+    --card: #F8F5EA;
+    --coral: #E1543F;
+    --coral-deep: #C43F2C;
+    --ink-green: #2F5233;
+    --ink-red: #A32C2C;
+    --muted: #5B637A;
+    --line: rgba(20,33,61,0.14);
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--navy);
+    font-family: var(--font-body);
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 2.75rem 1.25rem 4rem;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--coral-deep);
+    margin-bottom: 0.9rem;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.8rem, 5vw, 2.3rem);
+    line-height: 1.15;
+    margin: 0 0 0.9rem;
+  }
+
+  .dek {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 48ch;
+  }
+
+  .dek strong {
+    color: var(--navy);
+  }
+
+  hr.rule {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 2.25rem 0 2rem;
+  }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 3px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 16.66%;
+    background: var(--coral);
+    transition: width 0.4s ease;
+  }
+
+  .score-label {
+    font-weight: 600;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  .case-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 1.9rem 1.6rem 1.7rem;
+    box-shadow: 0 1px 0 var(--line);
+  }
+
+  .case-card::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 1.4rem;
+    width: 2.6rem;
+    height: 10px;
+    background: var(--coral);
+    border-radius: 0 0 3px 3px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    padding: 0.25rem 0.55rem;
+    border-radius: 20px;
+    margin-bottom: 1.1rem;
+  }
+
+  .citation-parties {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.28rem;
+    margin: 0 0 0.35rem;
+    line-height: 1.28;
+  }
+
+  .citation-code {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--coral-deep);
+    margin: 0 0 1.1rem;
+    font-weight: 500;
+  }
+
+  .case-context {
+    font-size: 0.94rem;
+    color: var(--muted);
+    margin: 0 0 1.5rem;
+    padding-top: 1.1rem;
+    border-top: 1px dashed var(--line);
+  }
+
+  .verdict-buttons {
+    display: flex;
+    gap: 0.7rem;
+  }
+
+  .btn {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 0.75rem 1rem;
+    border-radius: 3px;
+    border: 1.5px solid var(--navy);
+    background: transparent;
+    color: var(--navy);
+    cursor: pointer;
+    flex: 1;
+    transition: all 0.15s ease;
+  }
+
+  .btn:hover {
+    background: var(--navy);
+    color: var(--cream);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-fake {
+    border-color: var(--ink-red);
+    color: var(--ink-red);
+  }
+
+  .btn-fake:hover {
+    background: var(--ink-red);
+    color: white;
+  }
+
+  .btn-real {
+    border-color: var(--ink-green);
+    color: var(--ink-green);
+  }
+
+  .btn-real:hover {
+    background: var(--ink-green);
+    color: white;
+  }
+
+  .btn-next {
+    width: 100%;
+    margin-top: 1.3rem;
+  }
+
+  .reveal {
+    margin-top: 0.4rem;
+  }
+
+  .stamp {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    border: 3px solid;
+    border-radius: 4px;
+    margin: 0.3rem 0 1rem;
+    transform: rotate(-4deg);
+    animation: stamp-hit 0.38s cubic-bezier(.36,1.6,.5,1);
+  }
+
+  .stamp.verified {
+    color: var(--ink-green);
+    border-color: var(--ink-green);
+  }
+
+  .stamp.fabricated {
+    color: var(--ink-red);
+    border-color: var(--ink-red);
+  }
+
+  @keyframes stamp-hit {
+    0% {
+      transform: rotate(-4deg) scale(2.2);
+      opacity: 0;
+    }
+
+    60% {
+      transform: rotate(-4deg) scale(0.92);
+      opacity: 1;
+    }
+
+    100% {
+      transform: rotate(-4deg) scale(1);
+      opacity: 1;
+    }
+  }
+
+  .reveal-text {
+    font-size: 0.94rem;
+    color: var(--navy);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .results h2 {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .score-line {
+    font-family: var(--font-mono);
+    color: var(--coral-deep);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .lede {
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+  }
+
+  .checklist {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .checklist li {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.93rem;
+  }
+
+  .checklist .num {
+    font-family: var(--font-mono);
+    color: var(--coral);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .cta {
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 4px;
+    padding: 1.5rem 1.4rem;
+  }
+
+  .cta .wordmark {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .cta p {
+    font-size: 0.9rem;
+    color: rgba(239,234,217,0.82);
+    margin-bottom: 1rem;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+  }
+
+  .cta a {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.6rem 1rem;
+    border-radius: 3px;
+  }
+
+  .btn-ghost {
+    border: 1.5px solid var(--cream);
+    color: var(--cream);
+  }
+
+  .btn-ghost:hover {
+    background: var(--cream);
+    color: var(--navy);
+  }
+
+  .btn-solid {
+    background: var(--coral);
+    border: 1.5px solid var(--coral);
+    color: white;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 480px) {
+    .verdict-buttons {
+      flex-direction: column;
+    }
+
+    .page {
+      padding-top: 2rem;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <p class="eyebrow">Clause &amp; Co. — Citation Integrity Lab</p>
+
+  <h1>Can you spot a fabricated case citation?</h1>
+
+  <p class="dek">
+    Six case files below.
+    <strong>Three are real, reported South African judgments. Three were invented for this exercise</strong>
+    using patterns AI tools actually fall into.
+    Sort each one before you find out.
+  </p>
+
+  <hr class="rule">
+
+  <main class="lab" id="lab">
+
+    <div class="progress-row">
+      <span>File <span id="fileNum">1</span> / 6</span>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <span class="score-label">
+        Score <span id="scoreNum">0</span>/6
+      </span>
+    </div>
+
+    <section class="case-card">
+
+      <span class="tag" id="courtTag"></span>
+
+      <p class="citation-parties" id="parties"></p>
+
+      <p class="citation-code" id="citationCode"></p>
+
+      <p class="case-context" id="caseContext"></p>
+
+      <div class="verdict-buttons" id="verdictButtons">
+
+        <button class="btn btn-real" data-choice="real">
+          Real citation
+        </button>
+
+        <button class="btn btn-fake" data-choice="fake">
+          Fabricated
+        </button>
+
+      </div>
+
+      <div class="reveal" id="reveal" hidden>
+
+        <div class="stamp" id="stamp"></div>
+
+        <p class="reveal-text" id="revealText"></p>
+
+        <button class="btn btn-next" id="nextBtn">
+          Next file →
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <section class="results" id="results" hidden>
+
+    <h2>Case closed.</h2>
+
+    <p class="score-line" id="finalScore"></p>
+
+    <p class="lede">
+      Real citations don't just sound right — they resolve.
+      Before a case goes in front of a client, a judge, or a LinkedIn feed,
+      run it through these checks:
+    </p>
+
+    <ul class="checklist">
+
+      <li>
+        <span class="num">01</span>
+        <span>
+          Search the citation and party names independently in a reliable
+          legal research database.
+        </span>
+      </li>
+
+      <li>
+        <span class="num">02</span>
+        <span>
+          Check that the neutral citation, court and date all match.
+        </span>
+      </li>
+
+      <li>
+        <span class="num">03</span>
+        <span>
+          Be suspicious of a case that seems almost perfectly tailored
+          to the argument you are making.
+        </span>
+      </li>
+
+      <li>
+        <span class="num">04</span>
+        <span>
+          Watch for generic party names paired with an oddly specific,
+          on-topic dispute.
+        </span>
+      </li>
+
+      <li>
+        <span class="num">05</span>
+        <span>
+          Never treat an AI tool's confidence as verification.
+        </span>
+      </li>
+
+    </ul>
+
+    <div class="cta">
+
+      <p class="wordmark">Clause &amp; Co.</p>
+
+      <p>
+        AI governance, POPIA compliance and intellectual property
+        support for growing businesses and professional teams.
+      </p>
+
+      <div class="cta-row">
+
+        <a href="#" class="btn-ghost" id="restartBtn">
+          Run it again
+        </a>
+
+        <a href="#" class="btn-solid" id="ctaLink">
+          Clause &amp; Co.
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+
+const cases = [
+
+  {
+    parties: "S v Makwanyane and Another",
+    code: "1995 (3) SA 391 (CC)",
+    court: "Constitutional Court · 1995",
+    context:
+      "Cited for: capital punishment is unconstitutional under the Bill of Rights.",
+    isReal: true,
+    reveal:
+      "Verified. Neutral citation [1995] ZACC 3, decided 6 June 1995. The Constitutional Court struck down the death penalty as cruel, inhuman and degrading punishment."
+  },
+
+  {
+    parties: "Mokoena v Standard Bank of SA Ltd",
+    code: "2021 (4) SA 502 (GJ)",
+    court: "Gauteng Local Division · 2021",
+    context:
+      "Cited for: a bank's AI credit-scoring algorithm was found to unfairly discriminate against the applicant.",
+    isReal: false,
+    reveal:
+      "Fabricated. This citation was created for the exercise. The red flag is how perfectly the case appears to fit the proposition — exactly the kind of plausible authority an AI system might generate."
+  },
+
+  {
+    parties: "Government of the Republic of South Africa v Grootboom",
+    code: "2001 (1) SA 46 (CC)",
+    court: "Constitutional Court · 2000",
+    context:
+      "Cited for: the state's duty to take reasonable steps toward the progressive realisation of housing rights.",
+    isReal: true,
+    reveal:
+      "Verified. Neutral citation [2000] ZACC 19, decided 4 October 2000. The Court held that the Constitution requires a reasonable, coordinated state housing programme."
+  },
+
+  {
+    parties: "Van der Merwe v Road Accident Fund",
+    code: "2017 (2) SA 233 (SCA)",
+    court: "Supreme Court of Appeal · 2017",
+    context:
+      "Cited for: quantum of damages for future loss of earnings in a road accident claim.",
+    isReal: false,
+    reveal:
+      "Fabricated. This citation was created for the exercise. Generic party names and a familiar subject matter make it look convincing — which is exactly why checking the underlying authority matters."
+  },
+
+  {
+    parties: "Carmichele v Minister of Safety and Security",
+    code: "2001 (4) SA 938 (CC)",
+    court: "Constitutional Court · 2001",
+    context:
+      "Cited for: the state's delictual liability for police and prosecutors' negligent failure to protect a victim.",
+    isReal: true,
+    reveal:
+      "Verified. Neutral citation [2001] ZACC 22, decided 16 August 2001. The case is an important Constitutional Court decision on the development of the common law of delict."
+  },
+
+  {
+    parties: "Dlamini v MEC for Health, KwaZulu-Natal",
+    code: "2019 (5) SA 88 (KZP)",
+    court: "KZN Division, Pietermaritzburg · 2019",
+    context:
+      "Cited for: hospital negligence and the standard of informed consent for surgical procedures.",
+    isReal: false,
+    reveal:
+      "Fabricated. This citation was created for the exercise. The court, year and subject matter are deliberately plausible — but plausibility is not verification."
+  }
+
+];
+
+let current = 0;
+let score = 0;
+
+const fileNum = document.getElementById("fileNum");
+const progressFill = document.getElementById("progressFill");
+const scoreNum = document.getElementById("scoreNum");
+const courtTag = document.getElementById("courtTag");
+const parties = document.getElementById("parties");
+const citationCode = document.getElementById("citationCode");
+const caseContext = document.getElementById("caseContext");
+const verdictButtons = document.getElementById("verdictButtons");
+const reveal = document.getElementById("reveal");
+const stamp = document.getElementById("stamp");
+const revealText = document.getElementById("revealText");
+const nextBtn = document.getElementById("nextBtn");
+const lab = document.getElementById("lab");
+const results = document.getElementById("results");
+const finalScore = document.getElementById("finalScore");
+const restartBtn = document.getElementById("restartBtn");
+
+function renderCase() {
+
+  const c = cases[current];
+
+  fileNum.textContent = current + 1;
+
+  progressFill.style.width =
+    ((current) / cases.length * 100) + "%";
+
+  courtTag.textContent = c.court;
+  parties.textContent = c.parties;
+  citationCode.textContent = c.code;
+  caseContext.textContent = c.context;
+
+  verdictButtons.hidden = false;
+  reveal.hidden = true;
+
+  stamp.className = "stamp";
+  stamp.textContent = "";
+}
+
+function handleChoice(choice) {
+
+  const c = cases[current];
+
+  const correct =
+    (choice === "real" && c.isReal) ||
+    (choice === "fake" && !c.isReal);
+
+  if (correct) {
+    score++;
+  }
+
+  scoreNum.textContent = score;
+
+  verdictButtons.hidden = true;
+  reveal.hidden = false;
+
+  if (c.isReal) {
+
+    stamp.classList.add("verified");
+    stamp.textContent = "Verified";
+
+  } else {
+
+    stamp.classList.add("fabricated");
+    stamp.textContent = "Fabricated";
+
+  }
+
+  revealText.textContent = c.reveal;
+
+  progressFill.style.width =
+    ((current + 1) / cases.length * 100) + "%";
+}
+
+verdictButtons.addEventListener("click", (event) => {
+
+  const button =
+    event.target.closest("button[data-choice]");
+
+  if (!button) return;
+
+  handleChoice(button.dataset.choice);
+});
+
+nextBtn.addEventListener("click", () => {
+
+  current++;
+
+  if (current >= cases.length) {
+
+    lab.hidden = true;
+    results.hidden = false;
+
+    finalScore.textContent =
+      `You correctly identified ${score} of ${cases.length} citations.`;
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  } else {
+
+    renderCase();
+
+  }
+
+});
+
+restartBtn.addEventListener("click", (event) => {
+
+  event.preventDefault();
+
+  current = 0;
+  score = 0;
+
+  results.hidden = true;
+  lab.hidden = false;
+
+  renderCase();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+});
+
+renderCase();
+
+</script>
+
+</body>
+</html>
